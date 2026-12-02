@@ -64,10 +64,10 @@ If a salesperson is seen operating a phone, or a visible object raises a specifi
 
 Check 5 — Uniform and clothing
 
-The uniform requirement applies to the upper garment. The current references show two approved styles. Compare with the current approved uniform photos when the user supplies them locally.
+The uniform requirement applies to the upper garment. The current references show two approved styles. Use the photos in `uniform/` beside this reference when you need a visual comparison.
 
-• Cream-beige short-sleeved polo (reference photos 1 and 2): orange trim on the collar and sleeve cuffs, a button placket, and the China Sports Lottery mark (「中国体育彩票」) on the upper back.
-• Orange long-sleeved zip-up jacket (reference photos 3 and 4): front zipper, striped cuffs, and the China Sports Lottery mark on the upper back. The jacket itself must be worn for this style to qualify. The inner layer shown in the jacket photos does not qualify on its own. If the garment is independently recognizable as the approved short-sleeved polo, assess it under that style. The red chest patch in the photos is a supporting cue. An outer coat can be worn over an approved uniform top.
+• Cream-beige short-sleeved polo (`uniform/polo-front.jpg`, `uniform/polo-back.jpg`): orange trim on the collar and sleeve cuffs, a button placket, and the China Sports Lottery mark (「中国体育彩票」) on the upper back.
+• Orange long-sleeved zip-up jacket (`uniform/zip-jacket-front.jpg`, `uniform/zip-jacket-back.jpg`): front zipper, striped cuffs, and the China Sports Lottery mark on the upper back. The jacket itself must be worn for this style to qualify. The inner layer shown in the jacket photos does not qualify on its own. If the garment is independently recognizable as the approved short-sleeved polo, assess it under that style. The red chest patch in the photos is a supporting cue. An outer coat can be worn over an approved uniform top.
 
 Bottoms must be black, white, or dark trousers. Slippers and clog-style shoes with ventilation holes (「洞洞鞋」) are prohibited. Reuse clear frames for the top, trousers, and shoes. Review all channels for a potential failure, then record a confirmed violation as 「未通过」 and save a frame showing the relevant garment or footwear.
 

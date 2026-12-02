@@ -14,5 +14,6 @@ The host must be able to control an authorized browser session, read historical 
 
 - [`SKILL.md`](SKILL.md) is the skill entry point.
 - [`references/patrol-workflow.txt`](references/patrol-workflow.txt) defines the fixed UI path, observable criteria, sampling intervals, evidence capture, and delivery format.
+- [`references/uniform/`](references/uniform/) contains front and back images of the two current approved uniform tops.
 
-Use the uniform examples supplied through your local team materials when visual comparison is needed. Keep inspection reports and all captured inspection images in the local batch directory.
+Keep inspection reports and all captured inspection images in the local batch directory.

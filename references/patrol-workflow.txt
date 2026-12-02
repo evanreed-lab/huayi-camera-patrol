@@ -1,5 +1,5 @@
 Huayi Camera Patrol — Operating Reference
-Rules approved on 2026-12-02. English edition.
+English revision, 2026-12-02.
 
 Use this reference to carry out the inspection when the user supplies the store table and the stores to inspect. Follow the user's latest instructions for the batch. Ask for the table or scope if either is missing. Use Chinese for reports by default. Chinese text in quotation marks identifies literal interface labels, spreadsheet labels, or report statuses.
 
@@ -20,7 +20,8 @@ Video Plaza: https://spatial-web.lion9.cn/#/camera
 2. In 「视频广场」 (Video Plaza), open 「门店列表」 (Store List) on the left. Search for the full store name from the inspection table and click the matching store. Verify the store name and wait for 「视频列表」 (Video List) to update. Channels can share the same displayed store name. Number them by their listed order. Use the channels the selected store actually has.
 3. Open one channel. Click the replay icon (a circular arrow at the top of the player), set the recording date and HH:MM:SS, click 「确定」 (Confirm), then 「跳转」 (Jump). Wait for the recording to load and verify the playback timestamp before analyzing or saving the frame.
 4. Keep only one playback channel open at a time. Before switching, close the current player using its upper-right 「×」. Use the player zoom or switch from 「2x2」 to 「1x1」 if you need a clearer view. Reuse the same page flow across stores. When the window size changes, locate the same visible control in its new position.
-5. Seek by the platform playback time. Note any material difference between that time and the camera's embedded on-screen timestamp in the evidence notes. When browser, sign-in, or screenshot access blocks work, record which action is blocked and which checks were actually completed.
+5. Use the platform's playback time as the source of truth for seeking, inspection time, report entries, and screenshot filenames, even when the camera watermark shows a different time. When browser, sign-in, or screenshot access blocks work, record which action is blocked and which checks were actually completed.
+6. For 「观看路数达到设备最大限制」 (the device viewing limit has been reached) or a similar prompt, close the original playback window and retry. If the prompt persists, close the current playback and try another channel at the same store, or refresh the page, reopen the store, and return to the original recording date and platform time. Continue when playback resumes. If applicable recovery attempts leave footage unavailable, log the affected channel and apply Check 8.
 
 3. What to look for in the footage
 
@@ -31,9 +32,11 @@ Use a clear frame you already sampled to identify the store boundary, staff work
 • Stock, variety, and roughly 80% coverage: visible ticket faces, ticket edges, or recognizable ticket rows extending beyond a rack support a finding that tickets are present. Distinct fronts indicate different ticket designs even if the printed names are unreadable. Count visible empty slots and gaps where tickets are normally laid out when estimating coverage. Tickets in the salesperson's hands, a drawer, or a box can be described as present there. They are outside the displayed coverage calculation. If the front is obscured and only exposed edges are identifiable, use the oblique-view rule in Check 2.
 • Passing by versus approaching the store: a passer-by walks along the storefront without stopping at the store's counter to interact. Someone who comes to the counter, stops facing it, or starts interacting with the salesperson is an approaching customer. Identify whom the salesperson is facing before judging their response. Pointing to or handing over tickets can support a finding of interaction. Confirm speaking or smiling through visible mouth movement or expression when applying those specific visual cues.
 • Phone use and a child buying in person: look for a recognizable handheld phone and a salesperson watching or operating it, for example tapping or swiping. If it could be a ticket slip, a register device, or another object, follow Check 4. For a clearly recognizable child, look for the child's own buying action, such as asking to buy, paying, or receiving the purchased tickets. When a child is with an adult, identify who actually interacts with the salesperson to complete the purchase.
-• Unavailable playback versus limited camera angle: an offline or occupied channel, missing recording, or failure to play after an attempt triggers Check 8. A playable recording with a blocked area, action, or expression follows the alternate-angle or uncertainty rule of the individual check.
+• Unavailable playback versus limited camera angle: an offline channel, missing recording, or footage that remains unavailable after applicable recovery triggers Check 8. A device viewing-limit or occupied-channel prompt first follows the recovery steps in section 2. A playable recording with a blocked area, action, or expression follows the alternate-angle or uncertainty rule of the individual check.
 
 4. Inspection rules
+
+Before finalizing any failed check, review every channel at that store. If one channel shows a potential failure, review the same platform time or relevant clip on each channel for the same actual recording date, playing one channel at a time. Combine the views before deciding. If a channel remains unavailable after recovery, record the channel and reason, and follow the evidence rules for that check and Check 8. Document any occlusion, blind spots, or missing footage that affects the decision.
 
 Check 1 — Arrival before opening
 
@@ -61,7 +64,12 @@ If a salesperson is seen operating a phone, or a visible object raises a specifi
 
 Check 5 — Uniform and clothing
 
-The upper-body uniform is sufficient for the uniform requirement. An outer coat may be worn over it. The supplied examples show a light short-sleeved summer uniform shirt with a bow and chest badge, and an orange long-sleeved autumn top with a chest badge. Bottoms must be black, white, or dark trousers. Slippers and clog-style shoes with ventilation holes (「洞洞鞋」) are prohibited. Reuse different clear inspection frames for the top, trousers, and shoes as needed. For a clearly visible violation, record 「未通过」 and save a frame showing the relevant garment or footwear.
+The uniform requirement applies to the upper garment. The current references show two approved styles. Compare with the current approved uniform photos when the user supplies them locally.
+
+• Cream-beige short-sleeved polo (reference photos 1 and 2): orange trim on the collar and sleeve cuffs, a button placket, and the China Sports Lottery mark (「中国体育彩票」) on the upper back.
+• Orange long-sleeved zip-up jacket (reference photos 3 and 4): front zipper, striped cuffs, and the China Sports Lottery mark on the upper back. The jacket itself must be worn for this style to qualify. The inner layer shown in the jacket photos does not qualify on its own. If the garment is independently recognizable as the approved short-sleeved polo, assess it under that style. The red chest patch in the photos is a supporting cue. An outer coat can be worn over an approved uniform top.
+
+Bottoms must be black, white, or dark trousers. Slippers and clog-style shoes with ventilation holes (「洞洞鞋」) are prohibited. Reuse clear frames for the top, trousers, and shoes. Review all channels for a potential failure, then record a confirmed violation as 「未通过」 and save a frame showing the relevant garment or footwear.
 
 Check 6 — Greeting and service
 
@@ -77,7 +85,7 @@ Save a screenshot if the footage makes it apparent that a person is a child and 
 
 Check 8 — Unavailable playback and three-day recheck
 
-If playback is unavailable at inspection time, log the store, channel, recording date, time, and platform message. Save a screenshot during the attempt. Try the previous calendar day. If it works, perform the store inspection on that date. If it is also unavailable, try two calendar days before the initially sampled date. If that works, perform the store inspection on that date. If all three consecutive dates are unavailable, preserve each date's screenshot and record 「监控失效」, identifying the affected channel or store scope. Continue to use one playback channel at a time and close it before switching.
+If playback remains unavailable after applicable recovery, log the store, channel, recording date, platform time, and platform message. Save a screenshot during the attempt. Try the previous calendar day. If it works, perform the store inspection on that date. If it is also unavailable, try two calendar days before the initially sampled date. If that works, perform the store inspection on that date. Before recording 「监控失效」, check every store channel to verify the affected scope. If all three consecutive dates are unavailable in that scope, record 「监控失效」, preserve each date's screenshot, and identify the affected channel or store. Use one playback channel at a time and close it before switching.
 
 5. Image archive
 
@@ -90,5 +98,5 @@ If playback is unavailable at inspection time, log the store, channel, recording
 1. Deliver one editable Markdown report per batch, with a separate section for each inspected store. Use the Beijing time at which the batch inspection started in the filename. The format is YYYY年MM月DD日HH时mm分巡查报告.md. Example: 2026年12月02日14时30分巡查报告.md. Follow any report format the user specifies for the batch.
 2. For each store, list its ID or sequence number, full name, and actual recording date. For each failed check, specify the check, playback time, channel, and observed problem, followed by the original screenshot. Example relative image link: ![09:47 第三路](检查图片/294_示例门店1F_20261126_094700_通道3.jpg). For Check 2, label 「判定」 and 「仅留存」. For Check 8, list each date and its screenshot. Describe and illustrate any observed child purchase by its visible actions.
 3. If the batch has no failed items for a store, write 「本次抽查未发现问题」. Note any qualifications that affect interpretation, such as 「有票（粗判）」 or 「无法确认」. Only update the source spreadsheet when the user requests it, using the confirmed field and scoring rules.
-4. Keep the report and the independent 「检查图片」 folder under the same batch directory so relative image links survive moving or sharing the batch. Keep photos only in the image directory. Verify that the report covers all stores actually inspected, each image exists, and each caption matches the store, date, time, and channel. Return the report and image archive locations.
+4. Keep the inspection report, evidence screenshots, and the independent 「检查图片」 archive exclusively in the local batch directory. Use local relative image links and keep photos only in the image directory. Verify that the report covers all stores actually inspected, each image exists, and each caption matches the store, date, platform time, and channel. Return the local report and image archive locations.
 5. Read the user's revised report when provided. If the user confirms a layout, field, or inspection rule should be reused, update the operating instructions and apply the confirmed change to future batches.

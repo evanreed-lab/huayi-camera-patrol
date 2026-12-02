@@ -1,0 +1,13 @@
+---
+name: huayi-camera-patrol
+description: Run an authorized Huayi Xinqiao store-camera patrol (华益监控巡查) in 慧眼智巡. Use for reviewing historical footage, checking the eight patrol items, or preparing the consolidated patrol report and separate image archive for specified stores.
+---
+
+# Huayi Camera Patrol
+
+Read the [patrol workflow](references/patrol-workflow.txt). For a complete patrol, follow the full workflow. For a targeted recheck, use the corresponding rules and evidence requirements. Use the latest scope, dates, and rules specified by the user.
+
+1. Read the current batch's store table by field meaning. Worksheet names, column order, and time formats can vary. Use the user's store names, IDs, sequence numbers, or ranges to select the scope. Ask for the scope if it is missing. If a particular store or time is ambiguous, continue with the entries you can resolve.
+2. Use the host's browser tools and the user's authorized, signed-in 慧眼智巡 tab when available. Request any necessary browser, site, playback, or file access through the host before proceeding. Have the user complete any required manual sign-in or verification in the browser.
+3. Follow the fixed Chinese UI path in the reference. Use one actual recording date per store and one playback channel at a time. Reuse the same peak-hour frames, sampled every 10 minutes, for all applicable checks. Save original frames from formal samples, follow-up checks, and evidence-only captures. Submit each frame for visual analysis once if it needs analysis.
+4. Deliver one editable Markdown report per batch plus a separate image archive. Use Beijing time when naming the report and each store's actual recording date in its entry. Show evidence images with relative links and verify store, date, time, channel, and file linkage. Default to Chinese report text and the exact Chinese labels in the reference unless the user requests another language.

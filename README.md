@@ -16,4 +16,4 @@ The host must be able to control an authorized browser session, read historical 
 - [`references/patrol-workflow.txt`](references/patrol-workflow.txt) defines the fixed UI path, observable criteria, sampling intervals, evidence capture, and delivery format.
 - [`references/uniform/`](references/uniform/) contains front and back images of the two current approved uniform tops.
 
-Keep inspection reports and all captured inspection images in the local batch directory.
+Capture the playback player in the browser so the footage, platform date and time, timeline, and store or device identifier are visible together. Keep the report and its 「检查图片」 subdirectory in one new local batch directory under the project's `outputs/`.

@@ -1,0 +1,94 @@
+Huayi Camera Patrol — Operating Reference
+Rules approved on 2026-12-02. English edition.
+
+Use this reference to carry out the inspection when the user supplies the store table and the stores to inspect. Follow the user's latest instructions for the batch. Ask for the table or scope if either is missing. Use Chinese for reports by default. Chinese text in quotation marks identifies literal interface labels, spreadsheet labels, or report statuses.
+
+1. Inputs and sampling scope
+
+• Read store sequence numbers or IDs, full store names, opening times, closing times, and peak intervals by meaning. Accept different headers, column order, time formats, and layouts across one or more files. Known worksheet names include 「门店明细版」 and 「营业高峰期时间」. Opening headers include 「开业」「开门」「开店时间」. Closing headers include 「闭店」「关门」「打烊时间」.
+• Select the sequence numbers, IDs, names, or ranges the user specifies. Inspect the entire table only when expressly requested. Match schedules in another table by full store name or a shared unique ID. Use area, operating region, or floor to disambiguate names. Check stores with a clear match first. Ask the user only when an ambiguity changes the store selected or the actual playback time.
+• Read all listed peak intervals, whether stored in separate lunch and evening fields or together in one cell. Skip a missing interval or one marked 「/」. If the table has no peak interval for a store, pick one continuous two-hour period at random within its operating hours. Record missing or conflicting opening or closing times and continue with the work the available data supports.
+• For each store, randomly select a day from the seven calendar days before the inspection day, excluding the current day. Use Beijing time (Asia/Shanghai). Use one actual recording date for all checks for a store. If playback is unavailable, apply Check 8 and keep both the initially sampled date and the recording date you actually use.
+
+2. Fixed platform and playback controls
+
+Platform name: 慧眼智巡
+Login: https://spatial-web.lion9.cn/#/login?history=%2Fcamera
+Video Plaza: https://spatial-web.lion9.cn/#/camera
+
+1. Check that the host can control the browser, reach the monitoring site, see historical footage, and save image files. Explain and request any missing authorization through the current environment before proceeding. Prefer the user's existing, signed-in Chrome tab. A new tab may return to the login page. Use the browser's authorized autofill or secure sign-in flow when supported. The user completes any manual credential entry or verification in their browser.
+2. In 「视频广场」 (Video Plaza), open 「门店列表」 (Store List) on the left. Search for the full store name from the inspection table and click the matching store. Verify the store name and wait for 「视频列表」 (Video List) to update. Channels can share the same displayed store name. Number them by their listed order. Use the channels the selected store actually has.
+3. Open one channel. Click the replay icon (a circular arrow at the top of the player), set the recording date and HH:MM:SS, click 「确定」 (Confirm), then 「跳转」 (Jump). Wait for the recording to load and verify the playback timestamp before analyzing or saving the frame.
+4. Keep only one playback channel open at a time. Before switching, close the current player using its upper-right 「×」. Use the player zoom or switch from 「2x2」 to 「1x1」 if you need a clearer view. Reuse the same page flow across stores. When the window size changes, locate the same visible control in its new position.
+5. Seek by the platform playback time. Note any material difference between that time and the camera's embedded on-screen timestamp in the evidence notes. When browser, sign-in, or screenshot access blocks work, record which action is blocked and which checks were actually completed.
+
+3. What to look for in the footage
+
+Use a clear frame you already sampled to identify the store boundary, staff work area, and ticket display. Reuse those identified areas and useful angles for that store. Orient yourself from physical fixtures and their relationship to the public walkway, since different cameras can reverse left and right.
+
+• Staff side of the counter / store work area (「柜台内侧」「本店工作区」): the area used by store staff for the register, staff seating, retrieving or organizing tickets, or serving across the counter. In an open kiosk, use the register, cabinet access, and clearly visible operations to establish the boundary. A person already in this area, or visibly entering and walking toward it, supports arrival. If the person is only in the public walkway, neighboring store, doorway, or customer side of the counter, apply the arrival recheck rule. To distinguish a salesperson from a customer, use the person's location and visible tasks such as operating the register, arranging tickets, or serving customers.
+• Instant scratch-ticket display (「即开票票台」「陈列面」): the space the store normally uses to present scratch tickets for customer viewing. It could be a glass display surface, a dedicated counter section, or an upright or slanted rack. Look for slots, dividers, display edges, or rows of tickets in another frame already sampled for this store. The coverage denominator is this display area, excluding registers, working surfaces that are not used for display, aisles, and promotional posters or signs.
+• Stock, variety, and roughly 80% coverage: visible ticket faces, ticket edges, or recognizable ticket rows extending beyond a rack support a finding that tickets are present. Distinct fronts indicate different ticket designs even if the printed names are unreadable. Count visible empty slots and gaps where tickets are normally laid out when estimating coverage. Tickets in the salesperson's hands, a drawer, or a box can be described as present there. They are outside the displayed coverage calculation. If the front is obscured and only exposed edges are identifiable, use the oblique-view rule in Check 2.
+• Passing by versus approaching the store: a passer-by walks along the storefront without stopping at the store's counter to interact. Someone who comes to the counter, stops facing it, or starts interacting with the salesperson is an approaching customer. Identify whom the salesperson is facing before judging their response. Pointing to or handing over tickets can support a finding of interaction. Confirm speaking or smiling through visible mouth movement or expression when applying those specific visual cues.
+• Phone use and a child buying in person: look for a recognizable handheld phone and a salesperson watching or operating it, for example tapping or swiping. If it could be a ticket slip, a register device, or another object, follow Check 4. For a clearly recognizable child, look for the child's own buying action, such as asking to buy, paying, or receiving the purchased tickets. When a child is with an adult, identify who actually interacts with the salesperson to complete the purchase.
+• Unavailable playback versus limited camera angle: an offline or occupied channel, missing recording, or failure to play after an attempt triggers Check 8. A playable recording with a blocked area, action, or expression follows the alternate-angle or uncertainty rule of the individual check.
+
+4. Inspection rules
+
+Check 1 — Arrival before opening
+
+Use a single time 13 minutes before the scheduled opening. For a 10:00 opening, check 09:47:00. Start with channel 1. Pass when someone is seen entering the store work area or is already clearly inside it. If the only visible person is passing by, in the neighboring shop, at the entrance, or in an ambiguous area, close that playback and review the same time on the next channel. If the work area can be seen and nobody is seen inside after checking the available angles, record 「未通过（未到店）」 and save evidence. If the work area cannot be seen clearly on any channel, record 「无法确认」.
+
+Check 2 — Scratch-ticket display one minute before closing
+
+Use the frame one minute before closing. For a 22:00 close, check 21:59:00. Prefer a channel that shows the display surface. Pass when the visible display contains tickets, has a variety of recognizable designs, and appears at least about 80% covered. Count individual copies only if they are quickly distinguishable. The routine decision can proceed when individual copy counts are unclear.
+
+When no camera shows the front, exposed ticket faces or recognizable edges at the rack or counter edge can support 「有票（侧面或背面粗判）」 (tickets present, estimated from a side or rear view). Record only the aspects visible from that angle. For example, visible edges alone support ticket presence. Variety and coverage require a usable view of the relevant area.
+
+A clear display shortfall is 「未通过」. If even ticket presence is indeterminate or confidence in the judgment is below 70%, record 「未通过（画面无法判断）」 and explain the obstruction or angle. For a failed check, preserve two original frames, preferably from the same usable channel. The frame one minute before closing is the judgment evidence. The frame two minutes before closing is 「仅留存」 (archive only) and is saved without analysis. At a 22:00 close, these are 21:59 and 21:58 respectively.
+
+Shared peak-hour sample for Checks 3–7
+
+From the start of each applicable peak period, sample one frame every 10 minutes. Use the same interval for the randomly selected two-hour period when peak times are absent. Analyze the same frames for presence, phone use, clothing, greeting, and child purchases. You may reuse a clearer arrival or closing frame for clothing. Use a channel that shows the staff and customer areas. Review extra times or angles only when an item has a specific observation to resolve.
+
+Check 3 — Salesperson present during peak hours
+
+Record the salesperson as present when visible in the store work area. If a sampled frame does not show them, use another channel when needed to rule out occlusion, then check 10 minutes before and 10 minutes after the sampled time. Assess whether the evidence shows roughly 20 continuous minutes away. If it supports that finding, record 「未通过」. If the sampling and follow-up show no such indication, pass under the sampling method. When the observed frames leave continuity uncertain, describe the observed times and actions without claiming continuous absence.
+
+Check 4 — Continuous phone use during peak hours
+
+If a salesperson is seen operating a phone, or a visible object raises a specific question, check 5 minutes before and 5 minutes after that time. Use an intermediate frame if needed to see whether the use was interrupted. Record 「未通过」 if the evidence supports roughly 10 minutes of continuous use. Pass under the sampling method when follow-up shows no indication of such a period. State what the person was seen doing if the footage is inconclusive about the object or continuity.
+
+Check 5 — Uniform and clothing
+
+The upper-body uniform is sufficient for the uniform requirement. An outer coat may be worn over it. The supplied examples show a light short-sleeved summer uniform shirt with a bow and chest badge, and an orange long-sleeved autumn top with a chest badge. Bottoms must be black, white, or dark trousers. Slippers and clog-style shoes with ventilation holes (「洞洞鞋」) are prohibited. Reuse different clear inspection frames for the top, trousers, and shoes as needed. For a clearly visible violation, record 「未通过」 and save a frame showing the relevant garment or footwear.
+
+Check 6 — Greeting and service
+
+• Customer passes without approaching: the salesperson should proactively greet them in a natural, friendly tone. When audio is unclear, visible speaking directed toward that passing customer is enough to pass this scenario.
+• Customer approaches: the salesperson should immediately pause unrelated activity, stand, face the customer, and greet them. When audio is unclear, visible standing and speaking in greeting are enough to pass this scenario.
+• During service: the salesperson should smile, ask what the customer needs, and introduce products or promotions. When audio is unclear, visible smiling while communicating is enough to pass this scenario.
+
+Skip situations that do not appear in the sampled clips. If all available angles miss expressions or mouth movements and the visible actions show no clear issue, this check can pass. If a specific action suggests a problem, inspect a short segment immediately before and after the relevant time, switching angles if helpful. Record 「未通过」 when that review confirms a service issue.
+
+Check 7 — A clearly recognizable child makes a purchase
+
+Save a screenshot if the footage makes it apparent that a person is a child and shows that child personally making a purchase or taking part as the customer, for example paying or receiving the purchased tickets. Describe the action visible in the evidence. A child merely walking past, accompanying an adult, or watching from the side is outside this check.
+
+Check 8 — Unavailable playback and three-day recheck
+
+If playback is unavailable at inspection time, log the store, channel, recording date, time, and platform message. Save a screenshot during the attempt. Try the previous calendar day. If it works, perform the store inspection on that date. If it is also unavailable, try two calendar days before the initially sampled date. If that works, perform the store inspection on that date. If all three consecutive dates are unavailable, preserve each date's screenshot and record 「监控失效」, identifying the affected channel or store scope. Continue to use one playback channel at a time and close it before switching.
+
+5. Image archive
+
+1. Preserve the original image from each formal sample, follow-up, judgment, and archive-only capture, including passing frames. Put them in the separate image directory. Use the same capture for analysis and archiving. Save archive-only frames directly.
+2. Each filename includes the store sequence number or ID, full store name, actual recording date, playback time, and channel. Example: 294_示例门店1F_20261126_204500_通道3.jpg. Add 「判定」, 「仅留存」, or 「回放不可用」 where it helps identify the purpose. Match the date, time, and channel to the actual corresponding capture.
+3. Reference original frames in the consolidated report for confirmed problems. When a finding depends on continuity, use the frames that explain the before-and-after sequence and label their times. If an image documents an indeterminate result, describe the specific obstruction, angle, or playback message beside it.
+
+6. Deliverables and revisions
+
+1. Deliver one editable Markdown report per batch, with a separate section for each inspected store. Use the Beijing time at which the batch inspection started in the filename. The format is YYYY年MM月DD日HH时mm分巡查报告.md. Example: 2026年12月02日14时30分巡查报告.md. Follow any report format the user specifies for the batch.
+2. For each store, list its ID or sequence number, full name, and actual recording date. For each failed check, specify the check, playback time, channel, and observed problem, followed by the original screenshot. Example relative image link: ![09:47 第三路](检查图片/294_示例门店1F_20261126_094700_通道3.jpg). For Check 2, label 「判定」 and 「仅留存」. For Check 8, list each date and its screenshot. Describe and illustrate any observed child purchase by its visible actions.
+3. If the batch has no failed items for a store, write 「本次抽查未发现问题」. Note any qualifications that affect interpretation, such as 「有票（粗判）」 or 「无法确认」. Only update the source spreadsheet when the user requests it, using the confirmed field and scoring rules.
+4. Keep the report and the independent 「检查图片」 folder under the same batch directory so relative image links survive moving or sharing the batch. Keep photos only in the image directory. Verify that the report covers all stores actually inspected, each image exists, and each caption matches the store, date, time, and channel. Return the report and image archive locations.
+5. Read the user's revised report when provided. If the user confirms a layout, field, or inspection rule should be reused, update the operating instructions and apply the confirmed change to future batches.

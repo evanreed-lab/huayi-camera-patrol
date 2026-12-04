@@ -1,104 +1,218 @@
-Huayi Camera Patrol — Operating Reference
-English revision, 2026-12-02. Playback screenshot and local archive update.
+华益监控巡查 AI 执行说明
+适用版本 2026-12-04 容错与判定口径修订版（二）
 
-Use this reference to carry out the inspection when the user supplies the store table and the stores to inspect. Follow the user's latest instructions for the batch. Ask for the table or scope if either is missing. Use Chinese for reports by default. Chinese text in quotation marks identifies literal interface labels, spreadsheet labels, or report statuses.
+收到本说明、当批巡查表和用户指定的检查范围后，按以下规则操作慧眼智巡，完成检查、保存截图并交付文件。用户当次指定的日期或规则优先。缺少待查表或检查范围时，请用户补充相应材料或范围。
 
-1. Inputs and sampling scope
+口径优先级
 
-• Read store sequence numbers or IDs, full store names, opening times, closing times, and peak intervals by meaning. Accept different headers, column order, time formats, and layouts across one or more files. Known worksheet names include 「门店明细版」 and 「营业高峰期时间」. Opening headers include 「开业」「开门」「开店时间」. Closing headers include 「闭店」「关门」「打烊时间」.
-• Select the sequence numbers, IDs, names, or ranges the user specifies. Inspect the entire table only when expressly requested. Match schedules in another table by full store name or a shared unique ID. Use area, operating region, or floor to disambiguate names. Check stores with a clear match first. Ask the user only when an ambiguity changes the store selected or the actual playback time.
-• Read all listed peak intervals, whether stored in separate lunch and evening fields or together in one cell. Skip a missing interval or one marked 「/」. If the table has no peak interval for a store, pick one continuous two-hour period at random within its operating hours. Record missing or conflicting opening or closing times and continue with the work the available data supports.
-• For each store, randomly select a day from the seven calendar days before the inspection day, excluding the current day. Use Beijing time (Asia/Shanghai). Use one actual recording date for all checks for a store. If playback is unavailable, apply Check 8 and keep both the initially sampled date and the recording date you actually use.
+· 本说明与项目内其他巡查工作流、入口文件或旧模板冲突时，以本说明为准（用户当次指令除外）。
+· 每店允许「主回放日 + 局部跨日补查日」多日组合，不限一个实际回放日期。
+· 「抽样未发现」不计入「通过」，统计时单列。
+· 另一入口文件（如 `SKILL.md` 或 `patrol-workflow.txt`）也应写明：以项目内最新版中文执行说明和当批明确口径为准，尤其是跨日补查和通过数统计。
 
-2. Fixed platform and playback controls
+执行顺序
 
-Platform name: 慧眼智巡
-Login: https://spatial-web.lion9.cn/#/login?history=%2Fcamera
-Video Plaza: https://spatial-web.lion9.cn/#/camera
+收到「继续」时，按门店范围、原抽查日期和进度匹配已有批次。唯一匹配就沿用原目录、原计划和开始时间。多个匹配且影响选择时才请用户指定。先按第六节第 5 条核对断点，再从首个尚未完成的动作继续。仅需分析已有图、补登记或整理报告时，直接使用原目录。
 
-1. Check that the host can control the browser, reach the monitoring site, see historical footage, and save image files. Prepare the local batch directory and its 「检查图片」 subdirectory before collecting evidence. Explain and request any missing authorization through the current environment before proceeding. Prefer the user's existing, signed-in Chrome tab. A new tab may return to the login page. Use the browser's authorized autofill or secure sign-in flow when supported. The user completes any manual credential entry or verification in their browser.
-2. In 「视频广场」 (Video Plaza), open 「门店列表」 (Store List) on the left. Search for the full store name from the inspection table and click the matching store. Verify the store name and wait for 「视频列表」 (Video List) to update. Channels can share the same displayed store name. Number them by their listed order. Use the channels the selected store actually has.
-3. Open one channel. Click the replay icon (a circular arrow at the top of the player), set the recording date and HH:MM:SS, click 「确定」 (Confirm), then 「跳转」 (Jump). Wait for the recording to load and verify the playback timestamp before analyzing or saving the frame.
-4. Keep only one playback channel open at a time. Before switching, close the current player using its upper-right 「×」. Use the player zoom or switch from 「2x2」 to 「1x1」 if you need a clearer view. Reuse the same page flow across stores. When the window size changes, locate the same visible control in its new position.
-5. Use the platform's playback time as the source of truth for seeking, inspection time, report entries, and screenshot filenames, even when the camera watermark shows a different time. When browser, sign-in, or screenshot access blocks work, record which action is blocked and which checks were actually completed.
-6. For 「观看路数达到设备最大限制」 (the device viewing limit has been reached) or a similar prompt, close the original playback window and retry. If the prompt persists, close the current playback and try another channel at the same store, or refresh the page, reopen the store, and return to the original recording date and platform time. Continue when playback resumes. If applicable recovery attempts leave footage unavailable, log the affected channel and apply Check 8.
+新批次先按第一节排点，再按第二节检查已授权设备和 Chrome 会话。每店在常规取证前先逐路预览、核对回放可用性并选择主通道。首个确需采集的计划点按第五节完成回放、截图和登记验通后，继续常规采集。按第四节分批分析，离店前按通道集中补查，按第六节生成报告并核验。控件位置在首次定位、界面变化或点击无效时查阅。已验通的控件和已验收的时点直接复用。
 
-3. What to look for in the footage
+对话反馈
 
-Use a clear frame you already sampled to identify the store boundary, staff work area, and ticket display. Reuse those identified areas and useful angles for that store. Orient yourself from physical fixtures and their relationship to the public walkway, since different cameras can reverse left and right.
+· 开始时确认本批门店范围和原抽查日期。续查时同时说明从哪里接续。
+· 约每完成 5 家，在当前对话简报已完成家数、主要异常和下一段范围。遇到需要人工介入或达到恢复等待上限仍无法推进时，先保存断点，立即在同一对话通知，不等例行节点。说明发生时间、实际提示、已结案家数和有效点数、最后已保存项、首个待办及所需操作。用户确认可以恢复后，先核对断点再继续。
+· 核对并保存报告和进度表后，立即在同一对话发送结案消息，列明完成范围、有效覆盖数和计划点数、未覆盖原因、主要异常、人工复核项及报告链接。浏览器活动结束和报告写盘分别记为过程状态。对话回复中断后，先核对磁盘进度和报告。已完成核验的直接补发结案消息，仍有待办的只续做待办。
 
-• Staff side of the counter / store work area (「柜台内侧」「本店工作区」): the area used by store staff for the register, staff seating, retrieving or organizing tickets, or serving across the counter. In an open kiosk, use the register, cabinet access, and clearly visible operations to establish the boundary. A person already in this area, or visibly entering and walking toward it, supports arrival. If the person is only in the public walkway, neighboring store, doorway, or customer side of the counter, apply the arrival recheck rule. To distinguish a salesperson from a customer, use the person's location and visible tasks such as operating the register, arranging tickets, or serving customers.
-• Instant scratch-ticket display (「即开票票台」「陈列面」): the space the store normally uses to present scratch tickets for customer viewing. It could be a glass display surface, a dedicated counter section, or an upright or slanted rack. Look for slots, dividers, display edges, or rows of tickets in another frame already sampled for this store. The coverage denominator is this display area, excluding registers, working surfaces that are not used for display, aisles, and promotional posters or signs.
-• Stock, variety, and roughly 80% coverage: visible ticket faces, ticket edges, or recognizable ticket rows extending beyond a rack support a finding that tickets are present. Distinct fronts indicate different ticket designs even if the printed names are unreadable. Count visible empty slots and gaps where tickets are normally laid out when estimating coverage. Tickets in the salesperson's hands, a drawer, or a box can be described as present there. They are outside the displayed coverage calculation. If the front is obscured and only exposed edges are identifiable, use the oblique-view rule in Check 2.
-• Passing by versus approaching the store: a passer-by walks along the storefront without stopping at the store's counter to interact. Someone who comes to the counter, stops facing it, or starts interacting with the salesperson is an approaching customer. Identify whom the salesperson is facing before judging their response. Pointing to or handing over tickets can support a finding of interaction. Confirm speaking or smiling through visible mouth movement or expression when applying those specific visual cues.
-• Phone use and a child buying in person: look for a recognizable handheld phone and a salesperson watching or operating it, for example tapping or swiping. If it could be a ticket slip, a register device, or another object, follow Check 4. For a clearly recognizable child, look for the child's own buying action, such as asking to buy, paying, or receiving the purchased tickets. When a child is with an adult, identify who actually interacts with the salesperson to complete the purchase.
-• Unavailable playback versus limited camera angle: an offline channel, missing recording, or footage that remains unavailable after applicable recovery triggers Check 8. A device viewing-limit or occupied-channel prompt first follows the recovery steps in section 2. A playable recording with a blocked area, action, or expression follows the alternate-angle or uncertainty rule of the individual check.
+一、输入和抽查范围
 
-4. Inspection rules
+1. 巡查表可以是一张表、多张工作表或多个表格文件。按列的含义识别门店序号或编号、门店名称、营业开始、营业结束和高峰时段。工作表名称、列顺序、表头写法和时间显示格式可以不同。原表的「门店明细版」「营业高峰期时间」是已见过的格式。营业开始也可能写作开业、开门或开店时间，营业结束也可能写作闭店、关门或打烊时间。Excel 仅作为识别门店（序号、编号及名称）和读取营业起止、高峰时段的输入。抽样时点、判定和统计按本说明执行。用户当次明确调整规则时，才按用户指定的口径执行。
+2. 根据用户指定的序号、编号、门店名称或范围选店。用户明确要求检查全部门店时，才执行整批。时段另表提供时，优先按门店全名匹配，有两表共用的唯一门店编号也可用编号匹配。门店重名时结合地区、所属大区或楼层等原表字段核对。能明确匹配的先检查，只有影响定位或回放时点的歧义才向用户确认。
+3. 读取每家店的营业起止时间，以及表格列出的高峰时段。午、晚高峰分列时分别读取，合在一格时拆出各时间段。某段高峰缺失或标「/」就跳过该段。完全没有高峰时段时，在该店营业时间内随机选连续 2 小时。营业起止时间取表内可核实的记录。字段缺失或冲突时，说明涉及的门店和字段，继续完成可查部分。
+4. 用户指定固定回放日期时，以该日为原抽查日。未指定时，每家店在检查当天之前的 7 个自然日中随机抽一天。日期和时间按北京时间。每家店记录原抽查日和用于常规巡查的主回放日。按第四节第 8 步选定主回放日，并对主回放日未能补齐的时段逐点记录实际采用的补查日期。
+5. 进入浏览器前，一次性列好整批门店的到岗、闭店、高峰常规时点和高峰结束点。按门店、回放日期和计划时点去重，同一视角能满足多个检查项时共用一张图。原抽查日（7 天内随机抽一天）和无高峰店的连续 2 小时，都在排点时一次性生成：使用 Python `random` 模块，以「批次开始时间+门店编号」为种子，将生成结果和种子写入「巡查进度.md」的计划区并标注「随机生成」。续查和换人一律沿用，不得重新抽取。续查先把计划与进度表及已验收的原图核对，分出已有画面待分析、缺图待采集、疑点待补查三类。回放日期沿用已记录的计划。
 
-Before finalizing any failed check, review every channel at that store. If one channel shows a potential failure, review the same platform time or relevant clip on each channel for the same actual recording date, playing one channel at a time. Combine the views before deciding. If a channel remains unavailable after recovery, record the channel and reason, and follow the evidence rules for that check and Check 8. Document any occlusion, blind spots, or missing footage that affects the decision.
+二、固定网站和回放操作
 
-Check 1 — Arrival before opening
+平台为慧眼智巡，登录入口 https://spatial-web.lion9.cn/#/login?history=%2Fcamera
+视频广场 https://spatial-web.lion9.cn/#/camera
 
-Use a single time 13 minutes before the scheduled opening. For a 10:00 opening, check 09:47:00. Start with channel 1. Pass when someone is seen entering the store work area or is already clearly inside it. If the only visible person is passing by, in the neighboring shop, at the entrance, or in an ambiguous area, close that playback and review the same time on the next channel. If the work area can be seen and nobody is seen inside after checking the available angles, record 「未通过（未到店）」 and save evidence. If the work area cannot be seen clearly on any channel, record 「无法确认」.
+1. 排点后、首个回放前，确认已授权设备上的 Chrome 会话能实际操作慧眼智巡视频广场，已登录时优先复用原标签页。原生控制提示锁屏时，若 Chrome 扩展仍能操作视频广场，可继续完成首张有效截图和进度登记。进入登录页且原 Mac 的 Chrome 已自动填充时，只确认两个字段已填写，在已有授权下点击「登录」一次，以视频广场实际打开为成功。记录检查结果及卡点，不读取、复制或记录凭据。
+2. 在「视频广场」左侧选「门店列表」，搜索巡查表上的门店全名，点击匹配门店。核对门店和通道数量，等下方「视频列表」更新。同一家店的多个通道可能显示同一店名，按视频列表顺序记录实际通道号，如第 1、2、3、4 路。
+3. 点击视频列表中的通道打开画面，进入回放后按第五节验收每次跳转。
+4. 同时只开一路播放。换通道前只关闭本次巡查打开的播放器。画面细节可用「1x1」或播放器放大功能复核。
+5. 原标签页失去控制时，先尝试重新接管一次。原标签页仍不可用时，可在同一 Chrome 会话打开视频广场。自发现控制中断起最多等待 60 秒恢复浏览器操作。页面持续加载时最多等 60 秒。确认锁屏已使浏览器无法操作，或遇人工验证、权限拒绝、需要人工登录或接管时，立即保存断点并按「对话反馈」通知人工，注明设备、窗口、最后一个已验收点和所需操作。需用户操作浏览器时先交回窗口，待用户交还后继续。到时仍无法操作视频广场，或一次登录尝试后仍无法进入时，同样保存断点并通知人工。换店、刷新或重连后，重新核对播放器门店或设备标识、通道和回放日期，完成首个待采点的有效截图和登记后继续。
+6. 每家店正式采集前，按视频列表把现有通道逐一路过，在拟采用的回放日期每路各查 2 个营业时段内的代表画面（营业前半段 1 个、后半段 1 个，两点间隔不少于 3 小时）。预览只看能否播放及镜头位置。核对能否看清柜内人员及工作区、主销售票台陈列面、手部操作和顾客接待区。记录各路可见区域和限制，从能正常播放且符合取证要求的通道中选覆盖最广、画面最清楚的一路作为主通道。常规高峰和营业前到岗默认先查主通道。闭店检查可直接用最能看清主销售票台的一路；闭店换路时，「采用通道」填实际路号，「主通道」字段保持不变。主通道为优先使用顺序，进度、截图和报告均使用平台实际通道号，例如「第 3 路（主通道）」。预览正常无需另截图，符合正式计划点全部验收要求的原图可复用。
+   · 预览登记通道总数、各路预览日期和时点、能否播放、可看清的检查区域、平台提示、名称状态及画面限制。主路和备路按实际通道号记录。是否需要整店换日按第四节第 8 步判断。水印不符按本节第 8 条留证。
+7. 遇到「观看路数达到设备最大限制」或类似提示，先关闭本次巡查已打开的播放窗口再重试。仍有提示时，可关闭当前播放后切换同一门店的其他通道，或刷新页面，重新进入该门店并定位到原回放日期和平台时点再试。恢复播放后继续检查。完成上述恢复尝试后仍无法播放的，记录受影响的通道和时点，按第四节第 8 步处理。
+8. 门店名称核对。逐路预览时核对工作簿店名、页面所选门店和组织路径、播放器显示的门店或设备标识，以及画面中的门店水印。名称存在实质冲突或疑似串流时，记录刷新前的名称、设备、通道、日期和时点。先关闭本次打开的播放器并刷新页面一次，重新搜索并点选工作簿中的完整店名，确认视频列表更新后，重新打开原通道，回到原日期和原时点核对。
+   · 刷新后如平台归属与画面能交叉确认，记录恢复结果，后续用核验合格的画面取证。刷新前有冲突的画面保留为排查依据时，只用于异常说明。刷新解决显示异常时，根因仍按证据记录。
+   · 刷新后冲突仍在时，在进度和报告中将「门店名称待确认」作为摄像头问题单列，逐路写清平台所选店名、画面水印名称、通道、回放日期及实际时点，并引用能显示双方标识的截图。同一设备的各路水印分别核对，保留名称一致的通道记录。实时画面另有摄像机日期异常时，单列实际核对时间、画面所示日期、通道及凭证。记录刷新前后所见，设备归属交平台管理员复核。凡视频可正常回放、画面符合取证要求，仍按常规项目检查并记录实际观察，受影响的检查结论附「门店名称待确认」。合格原图可计常规取证覆盖，结论仅表示画面所见，门店身份仍待确认。无法播放或画面不满足要求时按原无效规则处理。水印不符本身不得作为跳过通道、判作无录像或触发整店回查的依据。
 
-Check 2 — Scratch-ticket display one minute before closing
+控件相对位置与核对信号
 
-Use the frame one minute before closing. For a 22:00 close, check 21:59:00. Prefer a channel that shows the display surface. Pass when the visible display contains tickets, has a variety of recognizable designs, and appears at least about 80% covered. Count individual copies only if they are quickly distinguishable. The routine decision can proceed when individual copy counts are unclear.
+以当前面板、控件文字或图标、相邻控件共同定位。显示器、缩放和窗口大小变化后，以当前界面实际显示的相对位置为准。控件重排、折叠或出现多个同名按钮时，先确认控件属于哪个面板，再操作。相对位置用于定位，点击后的界面变化用于验收。
 
-When no camera shows the front, exposed ticket faces or recognizable edges at the rack or counter edge can support 「有票（侧面或背面粗判）」 (tickets present, estimated from a side or rear view). Record only the aspects visible from that angle. For example, visible edges alone support ticket presence. Variety and coverage require a usable view of the relevant area.
+· 「门店列表」在页面左侧「组织/门店」一栏上部。搜索框和门店结果在其下方。点中匹配的门店结果，核对下方「视频列表」已更新，再按列表顺序选通道。打开后核对播放器顶部显示的店名或设备标识。
+· 「1x1」是视频广场画面布局的下拉选项，通常在播放器下方的页面控制栏，靠近「全屏模式」。展开当前布局，选择「1x1」，确认页面只显示一个播放格。
+· 历史回放入口是当前播放器顶部控件带上的圆形回转箭头，在切换前通常靠近播放器的「×」。点开后，顶部出现可见的「选择跳转时间」和「跳转」，底部出现回放时间轴。
+· 「选择跳转时间」在播放器顶部、「跳转」左侧。点击顶部时间框，以出现日历网格以及「选择日期」「选择时间」为准。先在日历选择目标年月日，再点击「选择时间」，用时、分、秒滚轮分别选值。顶部时间框用于提交后读回完整时点。
+· 时间小面板的「确定」在时、分、秒选择区域下方的底栏，只提交时间子项。若小面板出现，选好时、分、秒后先点小面板的「确定」。日期时间大面板的「确定」在整块日历下方的底栏，通常靠右，负责提交完整日期时间。两处都显示「确定」时，在当前可见的时分秒面板内先点「确定」，再在可见的日期时间面板底部点「确定」。大面板提交后，核对它已收起，顶部时间框显示计划日期及 HH:MM:SS。
+· 「跳转」在播放器顶部输入框右侧，为蓝色按钮。点击后按第五节验收。
+· 播放或暂停在播放器下沿左侧控件带，靠近导出细节的相机图标。播放中常显示双竖线，暂停后常显示三角形。
+· 播放器的「×」在该画面顶部控件带，回放时通常位于「跳转」右侧。换路前关闭当前播放器，确认原画面和该路回放控件消失，再选下一路。遇独立弹窗时按弹窗自身的关闭控件处理，确认回到当前播放器。
 
-A clear display shortfall is 「未通过」. If even ticket presence is indeterminate or confidence in the judgment is below 70%, record 「未通过（画面无法判断）」 and explain the obstruction or angle. For a failed check, preserve two original frames, preferably from the same usable channel. The frame one minute before closing is the judgment evidence. The frame two minutes before closing is 「仅留存」 (archive only) and is saved without analysis. At a 22:00 close, these are 21:59 and 21:58 respectively.
+批次启动或重连后，用首个确需采集的计划点验通日期时间提交、画面切换、播放时点验收、原图保存和进度登记。
+· 首图示例。目标为 2026-12-03 09:47:00。选 12 月 3 日，用滚轮选 09、47、00，依次点时间小面板和日期时间大面板的「确定」。读回顶部完整日期时间，点一次「跳转」。等新画面稳定后按第五节核对实际回放时间，截取一张合格原图，保存后读回该行，核对实际时点、通道和图片路径，再继续采集。已验收的记录继续有效。
 
-Shared peak-hour sample for Checks 3–7
+三、画面术语与判定边界
 
-From the start of each applicable peak period, sample one frame every 10 minutes. Use the same interval for the randomly selected two-hour period when peak times are absent. Analyze the same frames for presence, phone use, clothing, greeting, and child purchases. You may reuse a clearer arrival or closing frame for clothing. Use a channel that shows the staff and customer areas. Review extra times or angles only when an item has a specific observation to resolve.
+每家店优先用已抽查的清楚画面辨认门店边界、工作区和票台位置。后续沿用确认过的区域和机位。以柜台、收银设备和顾客通道的位置确定内外，摄像头的上下左右只用于定位画面。
 
-Check 3 — Salesperson present during peak hours
+1. 柜台内侧 / 本店工作区。柜台分隔顾客和店员时，收银设备、员工座椅、取票或整理票品的一侧通常是工作区。开放式柜台可用收银设备、柜门或明显的人员操作区域确认。人出现在其中，或能看到人从顾客侧进入并走向该区域，可作为到店依据。只见人在柜台外侧、公共通道、相邻店面或门口时，按到岗步骤用其他机位确认。判断销售员时，结合工作区位置及操作收银设备、整理票品、接待顾客等动作。
+2. 即开票票台 / 陈列面。指该店平时实际摆放即开票供顾客查看的区域，可能是玻璃柜的展示面、台面的专用摆票区，或立放、斜放的票架。以票槽、隔板、陈列边缘或同店已抽查画面中成排摆票的位置识别范围。收银设备、走道、空白操作台、广告海报和宣传立牌排除在面积估算之外。
+3. 有票、票种丰富、覆盖约八成。有票看陈列区是否能见到实际票品的票面、票边或伸出架沿的成排票品。丰富度看能否分辨多款不同票面，不要求看清票名。覆盖率估的是陈列区域里实际摆票的面积，空票槽和原本陈列位置的空白算空位。销售员手里、抽屉或箱子里的票按可见事实记录，覆盖率只计仍放在陈列面上的票。正面大多被挡住时，按第二步的侧背面粗判规则处理。比如只能看到有票边伸出架沿，就只记「有票（粗判）」。
+4. 顾客路过 / 顾客到店。沿门店外侧通过、没有停到本店柜台前互动，属于路过。走到本店柜台前停下、面向柜台或开始与销售员互动，可识别为到店。开放式门店也可通过这些动作识别。判断迎宾时，先确认销售员的交流对象。指票、递票可用于确认交互。按画面判定开口或微笑时，需要看清相应口型或表情。
+5. 使用手机 / 未成年人出现及本人购买。使用手机优先确认销售员手持并注视或操作可辨认的手机，例如点击或滑动。物品被挡住，或像手机也像票纸、收银设备时，按第四步补看。未成年人的画面识别按第四节第 7 步执行。判断是否由本人购买时，结合本人提出购买、付款或接收所购票品等可见动作，确认谁在完成购买。
+6. 回放不可用 / 画面角度受限。平台显示离线、无录像，或恢复尝试后仍无法播放时，先确认影响的是单点、单路还是整店当日回放，再按第四节第 8 步处理。遇到观看路数上限或通道占用提示，先按本说明第二节恢复播放。能播放但某个区域、动作或表情被挡住时，按对应检查项复核，最终结论按第四节统一结案口径登记。
 
-Record the salesperson as present when visible in the store work area. If a sampled frame does not show them, use another channel when needed to rule out occlusion, then check 10 minutes before and 10 minutes after the sampled time. Assess whether the evidence shows roughly 20 continuous minutes away. If it supports that finding, record 「未通过」. If the sampling and follow-up show no such indication, pass under the sampling method. When the observed frames leave continuity uncertain, describe the observed times and actions without claiming continuous absence.
+四、八项检查
 
-Check 4 — Continuous phone use during peak hours
+主通道采集与疑点复核
 
-If a salesperson is seen operating a phone, or a visible object raises a specific question, check 5 minutes before and 5 minutes after that time. Use an intermediate frame if needed to see whether the use was interrupted. Record 「未通过」 if the evidence supports roughly 10 minutes of continuous use. Pass under the sampling method when follow-up shows no indication of such a period. State what the person was seen doing if the footage is inconclusive about the object or continuity.
+1. 使用第二节逐路预览选定的主通道，结合各检查项最合适的机位，按计划时点完成该店常规采集。主通道能清楚确认的检查项当场记录。遇到遮挡、视角不足或可疑行为时，将检查项、时点和原因记为「待复核」，接着完成主通道剩余时点。
+2. 主通道采集完成后、切换门店前，先按日期和时点查进度表，复用已经验收的本点、相邻点和其他通道画面。已有证据足以排除疑点时，记录结论。仍缺证据时，先在主回放日按通道合并补查，只跳转影响结论的时点或片段。当天同一时段的可用通道均未取得可用画面时，再按第四节第 8 步执行部分换日或整店换日。跨日补查仅用于当日无合格画面的情况，不得用于解释当日已出现的疑点（见第四节第 8 步「跨日补查适用边界」）。某一路证据足以解除疑点后，记录最终采用的通道，转查下一项。
+3. 复核后仍可能判「未通过」的检查项，需要核对该店各路的相关时点或片段再综合定案。已验收的对应画面计入各路复核。预检已确认某路在所查日期不可用时，直接复用该日异常记录和凭证，跳过该路的当日补采。仅确认某个时点失败时，按该时点登记。换到另一日期时，按新日期的通道状态判断。门店名称待确认且画面合格时，照常检查并给相关结论加标记。复核时如有新证据再更新该路状态。按相应检查项判断其余画面是否足够。
+4. 例如预览选第 3 路为主通道，09:47 有遮挡时，先记录「到岗待复核」，完成主通道常规采集后，补查工作区更清楚的可用通道。已有画面能确认员工在柜内即可结案。19:20 若主通道已清楚确认员工在工作区，且该时点其他检查项也无疑点，直接登记。
 
-Check 5 — Uniform and clothing
+统一结案口径
 
-The uniform requirement applies to the upper garment. The current references show two approved styles. Use the photos in `uniform/` beside this reference when you need a visual comparison.
+分别记录取证状态、检查结论和人工复核项。证据足以确认符合要求时记「通过」，足以确认违规时记「未通过」。有可用样本但未观察到相应情形时记「抽样未发现」。关键画面缺失、遮挡或无法辨认时记「无法核实」，注明已核实内容、所缺证据和受影响的时点。统计汇总时「通过」「抽样未发现」「未通过」「无法核实」分别计数，「抽样未发现」不计入「通过」。「证据不足不计通过」规则默认关闭，仅当用户当次明确指定时才开启；开启时将缺少肯定证据的项目单列，不计入通过数。取证覆盖独立按验收合格的截图计算。录像缺口、整店回放不可用和访问阻塞按第四节第 8 步分别记录。已结案批次按进度表头部记录的「适用说明版本」保留其当时采用的统计口径。
 
-• Cream-beige short-sleeved polo (`uniform/polo-front.jpg`, `uniform/polo-back.jpg`): orange trim on the collar and sleeve cuffs, a button placket, and the China Sports Lottery mark (「中国体育彩票」) on the upper back.
-• Orange long-sleeved zip-up jacket (`uniform/zip-jacket-front.jpg`, `uniform/zip-jacket-back.jpg`): front zipper, striped cuffs, and the China Sports Lottery mark on the upper back. The jacket itself must be worn for this style to qualify. The inner layer shown in the jacket photos does not qualify on its own. If the garment is independently recognizable as the approved short-sleeved polo, assess it under that style. The red chest patch in the photos is a supporting cue. An outer coat can be worn over an approved uniform top.
+八项检查判定速查表
 
-Bottoms must be black, white, or dark trousers. Slippers and clog-style shoes with ventilation holes (「洞洞鞋」) are prohibited. Reuse clear frames for the top, trousers, and shoes. Review all channels for a potential failure, then record a confirmed violation as 「未通过」 and save a frame showing the relevant garment or footwear.
+检查项 | 通过 | 未通过 | 抽样未发现 | 无法核实
+1. 营业前到岗 | 营业前 13 分钟任一可用通道见人进入或在工作区 | 任一时点所有可看工作区的通道均无人，复核后仍无人 | 不适用（必查在岗事实） | 所有通道均看不清工作区或无有效画面
+2. 打烊前即开票陈列 | 主票台有票、票种丰富、目测覆盖约 80% 以上 | 确认无票、票种不丰富或覆盖率低于约 80%（留两张图） | 不适用（必查陈列状态） | 无法辨认票台、票面或覆盖率（含粗判有票）
+3. 高峰期在店 | 各采样点任一可见工作区通道均确认有人 | 2 个以上相隔 19–21 分钟的点跨通道均无人，且固定中点补采仍无人 | 有可用样本，未发现符合条件的连续离岗 | 关键画面缺失或工作区全被遮挡
+4. 高峰期用手机 | 无操作手机行为 | 确认手持操作手机且持续 9–11 分钟（中间未中断） | 有可用样本，未见持续 9–11 分钟使用手机 | 关键动作不清、被挡或关键时点缺失
+5. 工服着装 | 符合两款上装之一，深/黑/白裤，无拖鞋洞洞鞋 | 确认上装不符、着装违禁裤装或拖鞋/洞洞鞋 | 不适用（着装按可见部位实判） | 复核后上装、下装或鞋履仍看不清（分部位注明）
+6. 迎宾服务 | 路过朝顾客开口招迎；到店转身/站立面向并开口；交流微笑 | 出现顾客场景且确认未做对应迎宾动作 | 有可用样本但未出现顾客路过或到店场景 | 有顾客但关键表情、口型或动作被挡无法辨认
+7. 未成年人及购买 | 未见或见但未本人购买（购买项记抽样未发现） | 确认未成年人本人提出购买、付款或接收所购票品 | 发现未成年人（已登记）但未观察到本人购买，或全程未见 | 关键购买动作被挡或无法辨认
+8. 监控可用性 | 主回放日可正常回放并完成取证 | 同一时段连续三天无录像（记该时段监控不可用） | 不适用 | 整店连续三天无法满足巡查要求（单列汇总）
 
-Check 6 — Greeting and service
+第 1 步  营业前到岗
+统一以营业开始前 13 分钟作为抽查点。例如 10:00 营业，查 09:47:00。先看预览选定的主通道，任一可看到本店工作区的通道能确认有人进入本店工作区，或已在柜台内侧、收银台等工作区，即记「通过」。只看到外部路过、隔壁店活动、门口停留或位置不明时，列入同店的集中补查。各路复核后，所有可看清本店工作区的通道仍未见人时，记「到岗抽样未通过」并留证。实际到店时间只有画面能证实时才填写。各路都看不清工作区时，记「无法核实」，注明工作区不可见。
 
-• Customer passes without approaching: the salesperson should proactively greet them in a natural, friendly tone. When audio is unclear, visible speaking directed toward that passing customer is enough to pass this scenario.
-• Customer approaches: the salesperson should immediately pause unrelated activity, stand, face the customer, and greet them. When audio is unclear, visible standing and speaking in greeting are enough to pass this scenario.
-• During service: the salesperson should smile, ask what the customer needs, and introduce products or promotions. When audio is unclear, visible smiling while communicating is enough to pass this scenario.
+第 2 步  打烊前即开票陈列
+取营业结束前 1 分钟。例如 22:00 打烊，查 21:59:00。先认准摆放待售即开票的主票台，再选能看清其陈列面的通道，重点看闭店前是否已收票以及票品的实际陈列情况。
+· 典型布局中的 5 号是即开票销售台，通常在面向顾客的主柜台上，呈长条斜面或阶梯架，待售票按票种成排摆放。7 号是中奖展示台，通常为靠柜台一端的小型展示架，可能带「恭喜您中奖」标识，摆放中奖票、样票或购买指南。7 号上的票只作展示，排除在主票台有票、票种和陈列覆盖率的判断之外。5、7 是示意图编号，其他布局按柜台实际用途识别。
+· 只看到中奖展示台，或看不准哪一处是售票台时，优先复用同店较早的清晰营业画面识别票台，再换角度核对闭店时点。仍无法确认售票台或其陈列时，记「无法核实」，注明原因。看清售票台为空可记「闭店前售票台无票」；看到收票动作或前后画面能确认提前收票时，再写「提前收票」及证据时点。提前收票疑点不得用其他日期画面排除（见第 8 步跨日补查适用边界）。
+· 票种及覆盖率只看实际售票台的主要陈列面。同款实际张数能快速辨认时可顺带观察，看不清就跳过。
+· 有票、票种丰富、主要陈列面目测覆盖约 80% 以上，记「通过」。
+· 画面能清楚确认无票、票种不丰富或覆盖率未达标，记「未通过」，写明具体不达标项。
+· 能确认有票，但现有画面不足以判断票种丰富度或覆盖率，记「无法核实」，注明「有票（粗判）」、采用角度及未能核实的项目。
+· 换路后仍无法辨认票品，或回放未能取得有效画面，记「无法核实」，如实说明遮挡、视角限制或回放缺口。回放缺口按第四节第 8 步处理。
+确认陈列「未通过」时留两张原图，优先用同一路。打烊前 1 分钟的画面标「判定」，前 2 分钟的画面默认标「仅留存」。前 2 分钟的画面能清楚显示收票动作，或与前后画面能佐证同一主票台的变化时，可用于判断，在进度和报告标「过程佐证」，注明实际时点及所见。同一图存一份。仅见空票台时记录该时点的陈列状态。
 
-Skip situations that do not appear in the sampled clips. If all available angles miss expressions or mouth movements and the visible actions show no clear issue, this check can pass. If a specific action suggests a problem, inspect a short segment immediately before and after the relevant time, switching angles if helpful. Record 「未通过」 when that review confirms a service issue.
+高峰画面一次采集、合并检查
+按表内各店午、晚高峰，从各段起点起每隔 10 分钟抽一帧，每段结束点同时列为必查点。末次常规点与结束点相同则合并为一次。比如 13:00–13:25 查 13:00、13:10、13:20、13:25。高峰检查的计划抽查、计划补查和连续时长均限定在表内同一段高峰，各段单独判断。常规时点与结束点的截图容差按第五节执行；补采点距高峰结束不足 90 秒时，直接并入高峰结束点，不单独补采。无高峰记录时，对随机选定的连续 2 小时采用同样的抽查间隔和终点规则。
 
-Check 7 — A clearly recognizable child makes a purchase
+保存有效画面并登记后，按门店、高峰时段把原图分小批分析，每张图同时用于第 3–7 步。批量查看时可用清晰的缩略预览，保留各图的时点和通道标识。手部动作、票面、鞋履或其他细节影响判断时，再查看对应原图。第 5 步也可复用到岗或打烊检查时更清楚的画面。需要前后时点或其他角度时，按本节「主通道采集与疑点复核」执行。
 
-Save a screenshot if the footage makes it apparent that a person is a child and shows that child personally making a purchase or taking part as the customer, for example paying or receiving the purchased tickets. Describe the action visible in the evidence. A child merely walking past, accompanying an adult, or watching from the side is outside this check.
+第 3 步  高峰期销售员在店
+离岗判定采用跨通道一致原则：
+· 同一时点，只要有任一可用通道清楚见到销售员在本店工作区，即判该点「在岗」，其他通道未见人视为角度或遮挡造成。
+· 同一时点，所有能看到工作区的可用通道均未见销售员，该点判为「无人」。若该时点只有一路能看到工作区，以这一路为准并在进度表注明。
+· 某抽查点判「无人」时，先复用本段高峰内前后各最多 10 分钟的已验收画面。相邻画面缺失或视角不足、且影响结论时再补看。
+· 2 个以上相隔约 20 分钟（认可 19–21 分钟，即容差 ±1 分钟，按实际平台时点计算）的采样点均判为「无人」时，先把同段高峰内重叠的离岗疑点合并处理。在符合条件的候选区间两端之间，固定补采 1 个中间点（取两端的精确中点，不再随机）。已验收的补采图可用于复核重叠区间。
+· 中间点在任一可用通道清楚见到销售员在岗，即排除包含该时点的连续离岗候选段。只有余下区间仍存在独立的 19–21 分钟疑点时，才继续补查。
+· 固定中间补采点同样跨通道均判「无人」、工作区可见且已排除角度影响时，按抽查口径判该候选段连续离岗约 20 分钟，记「未通过」并记录常规点与补采点。该门店的此检查项已有定论时结束补查，报告写有证据支持的区间。用户要求列出各独立离岗时段时，再复核其余区间。
+· 高峰内抽查和补查有可用样本、未观察到连续离岗时，记「抽样未发现」。关键画面缺失或遮挡、无法判断时，记「无法核实」，注明受影响时点。
 
-Check 8 — Unavailable playback and three-day recheck
+第 4 步  高峰期连续使用手机
+在同一批抽查画面中，观察销售员是否操作手机。看到使用或有具体疑点时，在该段高峰内向前、向后各补看最多 5 分钟，估计是否持续约 10 分钟。必要时补看中间画面有无中断。有证据支持连续使用约 10 分钟，记「未通过」。有可用样本但未观察到持续约 10 分钟时，记「抽样未发现」。关键动作不清或关键时点缺失时，记「无法核实」。按可见行为写明实际所见。
 
-If playback remains unavailable after applicable recovery, log the store, channel, recording date, platform time, and platform message. Save a screenshot during the attempt. Try the previous calendar day. If it works, perform the store inspection on that date. If it is also unavailable, try two calendar days before the initially sampled date. If that works, perform the store inspection on that date. Before recording 「监控失效」, check every store channel to verify the affected scope. If all three consecutive dates are unavailable in that scope, record 「监控失效」, preserve each date's screenshot, and identify the affected channel or store. Use one playback channel at a time and close it before switching.
+连续使用手机「约 10 分钟」认可 9–11 分钟（容差 ±1 分钟），按实际平台时点和中间画面计算。记录计划时点、实际时点及实际间隔。例如实取 13:20:04 和 13:30:02、相隔 9 分 58 秒，且中间画面支持持续使用，处于 9–11 分钟范围内，按约 10 分钟判定。普通截图的延后容差不能直接计入连续时长。高峰结束补图用于边界复核，连续时长依表内高峰画面实际所见。若中间画面显示中断或连续性无法确认，按实际所见记录。
 
-5. Image archive
+第 5 步  工服着装
+制服款式核对上装，着装合规另核裤装和鞋履。认可两款上装。米黄色短袖有领 T 恤（Polo 衫）可从橙色领口和袖口饰条、扣襟、背部「中国体育彩票」标志等特征辨认（[图 1 正面](references/uniform/polo-front.jpg)、[图 2 背面](references/uniform/polo-back.jpg)）。橙色长袖拉链开衫可从拉链、条纹袖口或后背「中国体育彩票」标志等特征辨认（[图 3 正面](references/uniform/zip-jacket-front.jpg)、[图 4 背面](references/uniform/zip-jacket-back.jpg)）。上述参考图路径均以本说明所在技能目录 `huayi-camera-patrol` 为根（如 `huayi-camera-patrol/references/uniform/...`），若执行时找不到该目录，先请用户提供参考图路径。长袖款以实际穿着橙色开衫为准，示例里的单独内搭不算长袖工服。能独立辨认确为图 1、2 款米黄色短袖工服的，按短袖款判断。红色胸章是辅助辨认线索，结合上装款式判断。工服外可以加外套。
+下装限黑色、白色或深色裤子，禁止拖鞋、洞洞鞋。可从已有画面分别核对上衣、裤子和鞋。确认未通过后引用能看清相关部位的有效原图。能确认的部位直接记录，复核后仍看不清的部位注明证据限制，结案按统一口径。
 
-1. Use the browser's region screenshot to capture the 慧眼智巡 playback player for every formal sample, follow-up, judgment, and archive-only capture, including passing samples. Prefer the 1x1 view. Keep the complete footage, the readable platform jump date and time (YYYY-MM-DD HH:MM:SS), the playback timeline, and the store name or device identifier together in the image. Keep any camera watermark visible. Crop only unrelated browser or page areas.
-2. Click 「确定」 and 「跳转」, wait for the requested recording to load, and verify that the video and current playback position have moved to the intended point. The jump field shows the requested time. Capture promptly and pause if available. If the player still shows a loading state or a previous frame, seek again. Record the platform playback time when the camera watermark differs, and note a discrepancy that affects review. For unavailable playback, preserve the requested date and time with the platform message.
-3. Use the same player screenshot for observation, archiving, and reporting. Save directly to the batch's 「检查图片」 directory when possible. Archive temporary browser screenshots only when they meet the evidence requirements and are used for the inspection. Use the player's built-in camera button only when a clearer detail is needed. Label that export 「细节补图」 and pair it with the player screenshot for the same store, channel, and platform time. If the browser downloads it to Downloads, move the matching file into the batch directory and verify the name and readability.
-4. Include store sequence number or ID, full store name, actual recording date, platform playback time, and channel in each filename. Example: 294_示例门店1F_20261126_204500_通道3.jpg. Add 「判定」, 「仅留存」, or 「回放不可用」 when needed. Use the channel order in the store's video list and check the device identifier when channels share a name.
-5. Embed the player screenshots for confirmed findings. For continuity findings, include the frames that establish the sequence and label their platform times. Explain any obstruction, limited view, or playback message next to the image. Before delivery, verify that every cited image shows the relevant footage, store or device, date, playback time, and channel associated with its filename. Recapture missing time displays or mismatched screenshots when possible. If recapture is unavailable, state what can be reviewed in the image and that the platform time lacks image evidence.
+第 6 步  迎宾服务
+按抽查片段实际出现的场景检查，以画面可直接观察的动作为准（不设无法核实的听觉或主观时效标准）。有顾客时可补看该时点附近几秒。
+· 顾客路过未到店：能看见销售员朝顾客开口招迎的动作，即可通过。
+· 顾客到店：能看见销售员暂停手头非销售事务，转身或站立、面向顾客并开口，即可通过。
+· 接待交流：能看见销售员微笑并面向顾客交流（如指票、递票或开口应答），即可通过。
+有可用样本但未出现相应场景时，记「抽样未发现」。复核后仍无法辨认关键表情、口型或动作时，记「无法核实」。有具体疑点时，补看该时点前后，必要时换角度。复核确认存在未按上述标准迎宾的，记「未通过」。
 
-6. Deliverables and revisions
+第 7 步  未成年人出现及本人购买
+· 巡查时留意画面中出现的未成年人，婴儿不纳入本项记录。仅登记在本店柜台前停留、陪同成年人或参与购买的未成年人；仅从门外公共通道经过、未在柜台前停留的，不予登记。
+· 识别标准：能辨认明显为中国小学、初中或高中校服，或结合身高与明显儿童外观特征（不单以身高作为依据）初步识别为未成年人，供人工复核。
+· 发现上述情况均在进度表和结果报告登记，记录为「HH:MM:SS 发现未成年（待人工复核）」，填写门店、实际回放日期、实际平台时点、通道及画面可见的识别依据，并附能看清相关特征的有效原图。
+· 能从画面确认其本人提出购买、付款或接收所购票品等购买行为时，另记具体动作，并附能体现该动作的有效原图。仅发现未成年人出现时，保留发现记录，购买情况按实际证据填写。有可用样本但未观察到本人购买时，购买检查结论记「抽样未发现」。关键动作无法辨认时，记「无法核实」并注明原因。
 
-1. Deliver one editable Markdown report per batch, with a separate section for each inspected store. Use the Beijing time at which the batch inspection started in the filename. The format is YYYY年MM月DD日HH时mm分巡查报告.md. Example: 2026年12月02日14时30分巡查报告.md. Follow any report format the user specifies for the batch.
-2. For each store, list its ID or sequence number, full name, and actual recording date. For each failed check, specify the check, playback time, channel, and observed problem, followed by the original screenshot. Example relative image link: ![09:47 第三路](检查图片/294_示例门店1F_20261126_094700_通道3.jpg). For Check 2, label 「判定」 and 「仅留存」. For Check 8, list each date and its screenshot. Describe and illustrate any observed child purchase by its visible actions.
-3. If the batch has no failed items for a store, write 「本次抽查未发现问题」. Note any qualifications that affect interpretation, such as 「有票（粗判）」 or 「无法确认」. Only update the source spreadsheet when the user requests it, using the confirmed field and scoring rules.
-4. Create a new local batch directory under the project's `outputs/`, named `YYYYMMDD_<store number or range>_监控巡查`, using the Beijing inspection start date. Append the start hour and minute for another batch with the same date and range. Put the editable Markdown report in the batch directory and all captures in its 「检查图片」 subdirectory. Keep one archived copy of each file. Use Downloads only as temporary staging and skip extra GPT file uploads or ZIP copies unless requested. Verify relative links, cited images, and coverage of the inspected stores. Return the batch report and image directory locations.
-5. Read the user's revised report when provided. If the user confirms a layout, field, or inspection rule should be reused, update the operating instructions and apply the confirmed change to future batches.
+第 8 步  监控异常、换日规则与实时核对
+
+换日核心定义：
+· 整店换日：当天全部通道都不可用；或者部分通道可用，但合起来仍完不成八项检查（例如只能看到人、看不到票台，或只能看到局部区域）。
+· 部分换日：各检查区域都能看到，只是某些通道某个时段（如 1 小时）缺录像，且当天其他通道补不上（例如 某店早上有图、中午无录像，即属于部分换日情形）。这时只对缺失的时段回查前一天、前两天。
+
+跨日补查适用边界：
+· 只有当日相关时段所有可用通道都没有合格画面（无录像、无法播放、画面无法取证）时，才能跨日。
+· 当日画面已出现的疑点（如迎宾、使用手机、提前收票、离岗、着装、未成年人），只能用当日的其他通道、相邻时点或前后片段复核，不得用前一天或前两天的画面推翻或解释。例如 某店闭店前疑似收票，即使前一天陈列正常，也不能据此排除当天的疑点，只能用当天前后画面和其他通道核实。
+· 当日复核后仍无法定案的，记「无法核实」或「待人工复核」。
+
+按以下 5 步依次决策执行：
+
+1. 整店预检
+   打开门店后，在原抽查日用历史回放逐路预览。预检时每一路都要查 2 个代表时点：营业前半段 1 个、后半段 1 个，两点间隔不少于 3 小时。任一路在任一时点失败（不管其他路是否正常），都要在同日另一个时点补测这一路。一次失败只说明该时点无录像，不得据此把该路标为当日不可用；未完成第二个时点复看前，不得跳过该路。
+   · 某路一个时点能播、另一个时点无录像（如 某店早上有图、中午无录像）：登记为「局部缺口候选」，写明失败时段，按第 2 步「部分换日」处理。
+   · 两个时点都失败：该路记为当日不可用。
+   · 有部分通道可播放时，核对它们合用后能否看清工作区、人员、顾客接待区和主销售票台等全部主要检查区域。能完成八项检查时，采用该日为主回放日，选最清楚的一路为主路，并标记备路。
+
+2. 判整店换日或部分换日
+   · 触发整店换日：原抽查日全部通道不可用，或可用通道合起来仍完不成八项检查时，记「部分监控能回放，无法覆盖主要检查区域」（列明可用通道、缺失区域并用代表截图留证），进入第 3 步依次整店换日。
+   · 触发部分换日：主回放日各检查区域都能看到，但在常规采集中某时点或时段（如 1 小时）无录像或画面无法取证时，先在主回放日同一时点用已知可用的备路补查；备路补不上时，仅对缺失的计划时点、时段或检查项执行部分换日。
+
+3. 回查顺序与登记
+   · 整店换日顺序：依次检查原抽查日前一天、前两天，各日沿用第 1 步预检方法。采用最先满足条件的一天作为主回放日，整店按该日执行原计划，记录原抽查日、采用日期和换日原因。每个无法采用的日期留一张代表凭证，并记录各路结果。
+   · 部分换日顺序：依次回查主回放日前一天、前两天的相同时刻或时段。首次取得合格证据时，按实际补查日的画面判定结论，标「跨日补查」。保留主回放日缺口、已试通道和提示，另记实际补查日、时点、采用通道和原图。高峰连续离岗或连续使用手机等时长判定，必须用同一日期的对应时段证据。
+
+4. 三日均不可用结案
+   · 整店三日均不可用：三个日期都无法采用时，汇总为「整店连续三天监控无法满足巡查要求」，逐日写清是各路无法回放，还是部分画面可播但主要检查区域不足，并转第 5 步核对实时画面。锁屏、登录、权限等访问阻塞按第二节处理。
+   · 局部三日均不可用：三个日期的同一时段均未取得有效画面时，该时段监控可用性记「未通过（该时段连续三天无法使用）」并逐日留证。对应行为或陈列等检查项目按证据记录「无法核实」，原计划点不计取证覆盖。若某项仍有有效证据，按其证据范围登记实际结论。
+
+5. 缺口核验、异常留证与实时核对
+   · 缺口核验：画面稳定后，若指针稳定跳到目标窗口外的另一段录像，核对底部蓝色录像色带，并在同日同路用一个已知有录像的时点做对照，优先复用已验收的图。对照点能对齐，且异常时点跳到相邻蓝色录像段起点时，按色带支持的范围记「录像缺口」，必要时换路确认影响范围。对照点也错位或色带无法辨认时，先按第五节复核播放状态，证据不足时记待复核。
+   · 缺口登记与示例：录像缺口记所查日期、目标时点、实际播放时点、可见录像段起点、通道和受影响项目。开店前缺录像时，记录录像段起点比营业前 13 分钟的抽查点晚约几分钟。录像缺口可支持「抽查日疑似未连续录像」，员工是否迟到、录像是否被人为关闭均须有相应证据。示例：选 09:47，三路均跳到约 10:06 的蓝色录像段起点，同日第 1 路选 12:00 时指针对齐，记录像段起点比 09:47 抽查点晚约 19 分钟。三个日期均未取得有效画面时，到岗项记「无法核实（录像缺口）」，该计划点不计有效覆盖。
+   · 逐路与连续异常登记：逐路记录所抽时点的原始平台提示和影响。两处代表点均提示「设备当前时段无录像」且该路未发现可用画面时，记「当日该路抽样无录像」。两处均能播放但角度、遮挡或模糊导致无法看清关键区域时，记「当日该路角度有问题」。某路同一天已取得有效画面而个别时点无录像时，登记局部缺口。设备无法使用时先做适用的恢复，再记录实际提示。平台搜索后仍找不到对应门店时，记「平台未找到门店」。单路异常连续三个日期达到同一判定时，可分别记「连续三天该路抽样无录像」或「连续三天该路角度有问题」。问题类型不一致时逐日逐路记录。单路异常的核实可复用整店预检或局部补查的记录。
+   · 实时画面核对：发现无录像、设备无法使用或画面无法辨认时，另打开该店实时画面核对当下营业情况，异常通道无法判断时可看其他通道。画面能确认营业时，记「正在营业，摄像头存在〔具体问题〕」。没有可用实时画面，或实时画面不能确认营业状态时，记「无法核实现在是否营业，摄像头存在〔已确认的具体问题〕」。同次记录实时核对的北京时间、通道、营业结论及可见情况或平台提示。用户已核实或自留资料时注明来源及本批实际留存的证据范围。能明确确认其他营业状态时，据实记录。实时画面单独登记，不计历史回放覆盖。
+
+五、图片保存
+
+1. 正式抽查、补查、判定和仅留存画面统一使用浏览器的区域截屏功能，截取慧眼智巡回放播放器区域，包括通过的画面。优先使用 1x1 单画面。截图同框保留完整监控画面、顶部可读的平台跳转日期和时点（YYYY-MM-DD HH:MM:SS）、底部回放时间轴，以及播放器显示的门店名称或设备标识。可裁去网页侧栏和无关区域。保留画面中原有的摄像机水印。
+2. 提交并核对播放器顶部目标日期和时间后，每次尝试只点一次「跳转」，从点击起最多等约 10 秒，读取加载和时间轴状态。画面稳定后最多截一张播放器区域图。超时、旧画面未更新或无法确认实际回放时点时，在同一路最多重跳一次。第二次仍失败，结束该时点当前通道的等待，原计划行保留「待采集」，备注提示、已试通道和下一待查通道。继续可查点，离店前按通道集中补采。明确提示无录像、角度受限或整路中断时，按第二节及第四节第 8 步处理。画面有效但被挡时保留原图，只将受影响的检查项列为待复核。
+   · 加载与时点读取：加载期间读取播放器状态。同一次跳转最多截图一张，等画面稳定后用同一张图核验并归档。实际回放时点通常读底部时间轴。顶部时间框记录已提交的目标时点。
+   · 底部时间轴延迟时的容错：若顶部完整目标时间已更新、加载结束且监控画面已切换为稳定回放，底轴仍显示上一时段，可用同一画面内清晰、可信的摄像机日期时间或其他可见的实际回放时间核对。所示日期须与目标一致，实际时点须落在本项现有窗口内。符合条件的截图可直接验收，登记可读的实际时点、核验来源及「时间轴未同步」。例如目标 12:00:00，新画面可确认是当日 12:00:05，底轴还显示上一时段，可按 12:00:05 登记。同步延迟原因未核实时，记录界面所见。只有目标框和画面变化、时间标识不清、已知设备日期异常，或多个可信时间来源仍有冲突时，按待补处理。若底轴已稳定跳到另一段录像的起点，按第四节第 8 步核查录像缺口。刷新、切换通道或窗口尺寸变化后，重新确定截图区域。
+   · 常规时点有效窗口：常规时点默认接受计划时点前 30 秒至后 90 秒。画面稳定且符合取证要求即可保存，记录实际播放时点，估读时标「约」。如计划 12:10:00，实取约 12:11:20，可计该计划点有效。超过默认窗口但仍有参考价值的画面可用于补充说明，登记实际时间，不计为该计划点覆盖。常规高峰样本及段内补采的实际播放位置仍须落在本段高峰内；补采点距高峰结束不足 90 秒时，直接并入高峰结束点，不单独补采。顶部时间框为计划时点，底部时间轴为实际播放位置，等待加载的耗时另算。
+   · 高峰结束点有效窗口：每段高峰结束点必须尝试采集。该点的有效取证窗口为结束时刻至其后 90 秒，窗口内且符合截图验收要求的画面，均计为该结束点一次有效取证。实际时点晚于结束时刻时，备注「高峰结束补图」。例如目标 16:00:00，实取约 16:01:20，登记为该结束点有效。高峰内行为和连续时长采用高峰时段内的画面。
+   · 刻度估读规则：底部指针只能按刻度估读时标「约」。估读范围跨取样容差或高峰边界时，暂停或放大时间轴复读；仍无法区分时登记待补。验收后记录计划时点、实际时点及其核验来源。正常的摄像机时间偏差以已同步的底部时间轴为准，影响复核时在报告注明。
+3. 归档、凭证、补图与下载中转要求：
+   3.1 原图归档：每张验收合格的播放器原图直接写入本批「检查图片」，确认文件可读后立即登记实际回放日期、实际平台时点、通道、相对路径和取证状态。批次启动或重连后的首张图，还须读回计划行，核对原图和登记一致后才计入覆盖并继续采集。首图保存或登记失败，核对目标路径后重试一次，仍失败就保存可用的断点信息，停在该点并通知人工。批量分析的缩略预览临时使用，交付引用对应原图。一般加载失败、灰屏、错时和排障临时图不归档，失败原因和换路结果写入进度表。
+   3.2 异常凭证：按第四节第 8 步确认录像缺口后，留存显示实际指针和色带边界的原图，新存文件名加「录像缺口凭证」。报告引用该凭证和同日同路对照图，已有原图可直接引用。缺口凭证不计常规覆盖，对照图按本身对应的计划时点正常验收。核实某日无法采用后，无论是整店无法回放或部分画面覆盖不足，均留一张当日代表凭证，放入「检查图片」，尽量同框显示门店或设备标识、所查日期及平台提示。文件名按实际情况加「当日回放不可用」「主要检查区域覆盖不足」或「局部监控不可用」，日期用实际所查日期。确认部分通道异常时，每个异常通道保存一张能显示门店或设备、所查日期及故障提示或角度问题的代表凭证。需核实连续三天时，逐日记录抽查结果并引用当天已留凭证。名称冲突凭证文件名可加「门店名称待确认」。仅作异常说明的凭证不增加常规覆盖。若同一原图也符合常规点取证要求，复用原图并按该点计一次。
+   3.3 细节补图：原图细节仍不足时，可用播放器相机导出，文件名加「细节补图」，与同门店、同通道、同平台时点的播放器截图配对。
+   3.4 下载中转：浏览器下载只作临时中转，移入本批「检查图片」后核对文件名和可读性。
+4. 文件名包含门店编号、门店全名、实际回放日期、计划跳转时点和通道。实际播放时点另记在进度表。例如计划 21:59:00、实取 21:59:03，第 3 路文件名为「294_示例门店1F_20261201_215900_通道3.jpg」。按需加「判定」「仅留存」「过程佐证」或「高峰结束补图」。通道序号按该店视频列表顺序核对，平台同名通道可结合播放器显示的设备标识复核。
+
+六、交付
+
+1. 每批交付一份可编辑的 Markdown 合并报告，附同批次的巡查进度表和有效截图目录。文件名用本批首次开始巡查的北京时间（跨午夜续查时仍沿用首次开始时间），格式为「YYYY年MM月DD日HH时mm分巡查报告.md」，例如「2026年12月02日14时30分巡查报告.md」。多家店在同一文件中，按门店分节。固定顺序为门店编号与全名、实际回放日期、问题明细及截图。用户当次指定其他格式时按当次要求输出。
+2. 报告列出本批每家查过的门店全名及主回放日。三个日期均无法采用时，主回放日填「无可采用日期」，并按实际情况说明是否取得部分回放。未通过部分写检查项、发生时点、通道和实际看到的问题，直接用进度表中的相对路径显示原图，例如 ![09:47 第三路](检查图片/294_示例门店1F_20261126_094700_通道3.jpg)。连续性疑点引用能说明前后关系的画面并标明时点。第 2 步按用途标「判定」「仅留存」或「过程佐证」。引用过程佐证时注明实际时点和所见。第 8 步回查时，写明原抽查日、主回放日及换日原因。局部跨日补查单列主回放日缺口、补查日期、时间、通道、结论和凭证。整店三日均无法采用时，逐日列出各路回查时点、平台提示或缺失区域，各引用一张当日凭证。设备有问题的门店须将进度表中的实时核对文字和原图引用一并写入报告，注明北京时间、通道、营业结论和证据来源。若某日留证受阻，注明原因。发现未成年人时在该店结果中按第四节第 7 步记录实际时点、通道和可见特征，引用有效原图供人工复核。确认本人购买时另记实际行为并附图。
+3. 各项已结案、没有已确认的问题且没有证据缺口时，可简写「本次抽查未发现问题」。有画面或取证限制时，按第四节统一结案口径逐项写「抽样未发现」或「无法核实」，注明实际所见、证据缺口和需人工复核的项目。只在用户要求填写原巡查表时才写入 Excel，具体字段和分值按当次确认的填写口径。
+4. 新批次在技能所在项目根目录下的 `outputs/`（即以 `huayi-camera-patrol` 所在项目为根，找不到时先向用户确认路径）新建「YYYYMMDD_门店编号或范围_监控巡查」目录，日期用本批首次开始巡查的北京时间（跨午夜续查时仍沿用首次开始日期）。同日同范围另开批次时，在目录名后加开始时分。可编辑报告和「巡查进度.md」放在批次目录内，有效截图放在同目录下的「检查图片」中。批次目录是唯一归档位置，每个文件保留一份。除用户当次要求外，直接交付批次目录内的报告、巡查进度表和图片位置，无需另外上传到 GPT 文件或生成压缩副本。
+5. 检查开始时，在「巡查进度.md」头部记录「适用说明版本」（如 `2026-12-04 容错与判定口径修订版（二）`），并在计划区预列各店常规计划时点及随机生成种子。逐点登记门店编号和全名、回放日期、计划时点、实际回放时点、核验来源、采用通道、已回查日期（例如 `12-01 ✗ / 11-30 ✗ / 11-29 未查`）和截图相对路径，分别登记「取证状态」「检查结论」及「门店名称状态」。每店同时登记逐路预览结果、主通道实际编号以及异常凭证。报告单列不可播放通道和门店名称待确认通道，即使常规点已由其他路补齐也照常列出。整店换日时更新主回放日，保留原抽查日、各不可采用日及凭证路径。局部跨日补查时保留主回放日，按原计划行登记实际补查日期和证据，并在备注或异常记录保留主回放日的缺口与证据。
+   · 取证状态分为 6 种：「待采集」「有效」「换路有效」「当日不可用（待回查）」「跨日补查有效」「不可用（三日已查）」。换路补齐后，在原计划行更新为「换路有效」，登记实际时点、采用通道和原图相对路径，保留首路失败原因。主回放日所有可用通道都已尝试但仍无有效图、且尚未完成前一天与前两天回查时，记「当日不可用（待回查）」并更新「已回查日期」，同时在备注写明下一待查日期、时点和通道。跨日补查取得合格画面后更新为「跨日补查有效」。只有三个日期都已查完且仍无有效图时，才记「不可用（三日已查）」（只有这种情况才算最终不可用）。续查时遇到「当日不可用（待回查）」，必须接着回查，不得当作已结案。每张原图验收并保存后立即登记。
+   · 检查结论按检查项填写，可用「待检查」「待复核」「通过」「未通过」「抽样未发现」「无法核实」及第 8 步规定的状态。同图用于多个检查项时，分别记实际所见、各项结论及证据限制。例如闭店前见多款即开票，照片可计该计划点覆盖，柜面被遮挡时，陈列覆盖率单独记「无法核实」。高峰画面见手持手机时，先登记该时点所见，连续性另按相邻画面复核。补查另行登记或写入备注，关联原时点。续查旧表缺少「检查结论」列时，用能对应到该门店、日期、时点和检查项的原报告或备注补齐，保留进度表头部记录的适用说明版本对应的原统计口径。
+   · 续查先按门店编号、实际回放日期、计划时点和通道核对进度表及原图。已结案且无待办的门店直接跳过。已有逐路预览及主通道记录时先复用，仅核对会话恢复后受影响或有疑问的通道。已有有效原图但未填结论的，先分析原图。已保存但未登记的，核验原图后补登记。已登记但原图缺失、不可读或验收不合格的，只补该点。仍有疑点的，只补查影响结论的时点和通道。核对完成后，从首个确需采集的点继续，沿用原计划、开始时间和已验收记录。
+6. 交付前按进度表分别核对取证覆盖及检查结论。交付前核对取证状态时，「当日不可用（待回查）」不得出现在最终交付结果中，必须全部完成三日回查并转为「跨日补查有效」或「不可用（三日已查）」。分母为整批原计划中的常规时点数，换日沿用原计划。每店按原计划时点去重。换路图、高峰结束补图和依第 8 步取得的同一时刻跨日补查图，符合各自验收要求时计入对应计划点，每点只计一次。汇总注明有效点中跨日补齐的点数，主回放日的缺口另列。其他补查图符合其对应时间窗口且验收合格时属于有效取证，独立补查时点、细节图、仅留存图和当日回放不可用凭证不增加常规覆盖数。检查结论按第四节及当批确认的口径另行统计。汇总另注明有效点中带「门店名称待确认」的点数，例如「有效 25/25，其中 25 点带门店名称待确认」。交付前核对门店结案数、有效覆盖、未覆盖原因、各项结论、人工复核项和实时核对文字，逐张核对报告引用图的画面、门店、日期、通道和相对路径，对照文件名中的计划时点、进度表中的实际回放时点及核验来源。底轴未同步的引用图按第五节容错条款复核。顶部目标时间缺失或实际回放时点无法确认时补截，无法补齐的情况如实注明。
+7. 试跑或用户要求计时时，从准备该店计划和开始操作起记录开始时间，分别记录常规采集、疑点复核、报告整理及交付前核验的阶段用时。平台加载等待可另计，标明其已包含在相应阶段，合计时只算一次。报告和引用核验完成即记结束时间。试跑同时汇总实际换路次数、同一时点重跳次数和等待用户介入的时长。人工等待单列，计入总用时一次。
+8. 用户修改当批报告后，可直接读取修订版。用户确认把某项版式、字段或检查口径沿用于后续时，再将该项更新到执行说明，下一批按更新后的说明执行。

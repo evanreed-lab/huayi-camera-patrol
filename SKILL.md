@@ -3,11 +3,10 @@ name: huayi-camera-patrol
 description: Run an authorized Huayi Xinqiao store-camera patrol (华益监控巡查) in 慧眼智巡. Use for reviewing historical footage, checking the eight patrol items, or preparing the consolidated patrol report and separate image archive for specified stores.
 ---
 
-# Huayi Camera Patrol
+# 华益监控巡查
 
-Read the [patrol workflow](references/patrol-workflow.txt). For a complete patrol, follow the full workflow. For a targeted recheck, use the corresponding rules and evidence requirements. Use the latest scope, dates, and rules specified by the user.
+先读取项目内最新版《华益监控巡查_AI执行说明.txt》（项目根目录下的 `outputs/华益监控巡查_AI执行说明.txt`）。独立使用本目录时，读取随附的[完整中文执行说明](references/patrol-workflow.txt)。工服示图路径以本目录为根。用户当批明确口径优先，其次以项目内最新版中文执行说明为准。
 
-1. Read the current batch's store table by field meaning. Worksheet names, column order, and time formats can vary. Use the user's store names, IDs, sequence numbers, or ranges to select the scope. Ask for the scope if it is missing. If a particular store or time is ambiguous, continue with the entries you can resolve.
-2. Use the host's browser tools and the user's authorized, signed-in 慧眼智巡 tab when available. Request any necessary browser, site, playback, or file access through the host before proceeding. Have the user complete any required manual sign-in or verification in the browser.
-3. Follow the fixed Chinese UI path. Use the platform playback time as the source of truth, even if the camera watermark differs. Use one actual recording date per store and one playback channel at a time. Follow the recovery steps in the reference when the device reaches its viewing limit. For any potential failure, review the same relevant time or clip on every store channel before finalizing. Reuse peak-hour frames sampled every 10 minutes across checks. For sample, follow-up, and evidence-only captures, take a browser screenshot of the playback player with the platform date and time, timeline, and store or device identifier visible. Use the built-in camera export for detail supplements only.
-4. Deliver one editable Markdown report per batch with its 「检查图片」 subdirectory in one new local batch directory, as specified in the reference. Use Beijing time for the report filename and each store's actual recording date in its entry. Show evidence images with relative links and verify store, date, platform time, channel, and file linkage. Default to Chinese report text and the exact Chinese labels in the reference unless the user requests another language.
+新批次按说明排点并逐路预检。续查先核对原批次进度表、已回查日期及已保存的原图，从首个待办接续。执行整店换日和局部跨日补查时按第四节第 8 步处理，已出现的疑点用当日证据复核。
+
+按第六节分别汇总常规点覆盖和各项检查结论。「抽样未发现」单列。每店按原计划点去重，报告中标明跨日补齐及门店名称待确认的点数。
